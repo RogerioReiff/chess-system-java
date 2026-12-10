@@ -1,0 +1,18 @@
+package com.tachyon.chess;
+
+import com.tachyon.board.Board;
+import com.tachyon.board.Piece;
+
+public class ChessPiece extends Piece {
+	
+	private Color color;
+
+	public ChessPiece(Board board, Color color) {
+		super(board);
+		this.color = color;
+	}
+
+	public Color getColor() {
+		return color;
+	}
+}

@@ -1,6 +1,9 @@
 package com.tachyon.chess;
 
 import com.tachyon.board.Board;
+import com.tachyon.board.Position;
+import com.tachyon.chess.pieces.King;
+import com.tachyon.chess.pieces.Rook;
 
 public class ChessMatch {
 	
@@ -8,6 +11,7 @@ public class ChessMatch {
 	
 	public ChessMatch() {
 		board = new Board(8,8);
+		initialSetup();
 	}
 	
 	public ChessPiece[][] getPieces(){
@@ -18,5 +22,11 @@ public class ChessMatch {
 			}
 		}
 		return mat;
+	}
+	
+	private void initialSetup() {
+		board.placePiece(new Rook(board, Color.WHITE), new Position(2, 1));
+		board.placePiece(new King(board, Color.BLACK), new Position(2, 2));
+		board.placePiece(new Rook(board, Color.WHITE), new Position(2, 3));
 	}
 }

@@ -1,10 +1,12 @@
 package com.tachyon.application;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 import com.tachyon.chess.ChessMatch;
 import com.tachyon.chess.ChessPiece;
 import com.tachyon.chess.ChessPosition;
+import com.tachyon.chess.exception.ChessException;
 
 public class Program {
 
@@ -14,16 +16,25 @@ public class Program {
 		ChessMatch chessMatch = new ChessMatch();
 		
 		while(true) {
-			UI.printBoard(chessMatch.getPieces());
-			System.out.println();
-			System.out.print("Source:");
-			ChessPosition source = UI.readChessPosition(sc);
-			
-			System.out.println();
-			System.out.print("Target:");
-			ChessPosition target = UI.readChessPosition(sc);
-			
-			ChessPiece capPiece = chessMatch.performChessMove(source, target);
+			try {
+				UI.clearScreen();
+				UI.printBoard(chessMatch.getPieces());
+				System.out.println();
+				System.out.print("Source:");
+				ChessPosition source = UI.readChessPosition(sc);
+				
+				System.out.println();
+				System.out.print("Target:");
+				ChessPosition target = UI.readChessPosition(sc);
+				
+				ChessPiece capPiece = chessMatch.performChessMove(source, target);
+			}catch(ChessException e) {
+				System.out.println(e.getMessage());
+				sc.nextLine();
+			}catch(InputMismatchException e) {
+				System.out.println(e.getMessage());
+				sc.nextLine();
+			}
 		}
 	}
 

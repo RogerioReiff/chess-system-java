@@ -3,7 +3,7 @@ package com.tachyon.chess;
 import com.tachyon.board.Board;
 import com.tachyon.board.Piece;
 
-public class ChessPiece extends Piece {
+public abstract class ChessPiece extends Piece {
 	
 	private Color color;
 

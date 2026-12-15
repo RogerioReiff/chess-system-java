@@ -9,13 +9,25 @@ import com.tachyon.chess.pieces.Rook;
 
 public class ChessMatch {
 	
+	private int turn;
+	private 	Color currentPlayer;
 	private Board board;
 	
 	public ChessMatch() {
 		board = new Board(8,8);
+		turn = 1;
+		currentPlayer = Color.WHITE;
 		initialSetup();
 	}
 	
+	public int getTurn() {
+		return turn;
+	}
+
+	public Color getCurrentPlayer() {
+		return currentPlayer;
+	}
+
 	public ChessPiece[][] getPieces(){
 		ChessPiece[][] mat = new ChessPiece[board.getRows()][board.getColumns()];
 		for(int i =0; i<board.getRows(); i++) {
@@ -38,6 +50,7 @@ public class ChessMatch {
 			validateSourcePosition(source);
 			validateTargetPosition(source, target);
 			Piece capturedPiece = makeMove(source, target);
+			nextTurn();
 			return (ChessPiece) capturedPiece;
 	}
 
@@ -52,6 +65,9 @@ public class ChessMatch {
 		if(!board.thereIsAPiece(position)) {
 			throw new ChessException("There is no piece on source position.");
 		}
+		if(currentPlayer != ((ChessPiece)board.piece(position)).getColor()) {
+			throw new ChessException("This is your adversary's piece!");
+		}
 		if(!board.piece(position).isThereAnyPossibleMove()) {
 			throw new ChessException("There is no possible moves for this piece.");
 		}
@@ -62,6 +78,11 @@ public class ChessMatch {
 			throw new ChessException("There chosen piece can't move to target position");
 		}
 		
+	}
+	
+	private void nextTurn() {
+		turn++;
+		currentPlayer = (currentPlayer == Color.WHITE) ? Color.BLACK : Color.WHITE; 
 	}
 	
 	private void placeNewPiece(char column, int row, ChessPiece piece) {

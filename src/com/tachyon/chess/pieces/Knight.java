@@ -2,6 +2,7 @@ package com.tachyon.chess.pieces;
 
 import com.tachyon.board.Board;
 import com.tachyon.board.Position;
+import com.tachyon.chess.ChessMatch;
 import com.tachyon.chess.ChessPiece;
 import com.tachyon.chess.Color;
 
@@ -66,7 +67,6 @@ public class Knight extends ChessPiece {
 		if (getBoard().positionExists(pos) && canMove(pos)) {
 			mat[pos.getRow()][pos.getColumn()] = true;
 		}
-
 		return mat;
 	}
 

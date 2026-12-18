@@ -2,7 +2,6 @@ package com.tachyon.chess.pieces;
 
 import com.tachyon.board.Board;
 import com.tachyon.board.Position;
-import com.tachyon.chess.ChessMatch;
 import com.tachyon.chess.ChessPiece;
 import com.tachyon.chess.Color;
 

@@ -40,6 +40,12 @@ public class Program {
 					captured.add(capPiece);
 				}
 				
+				if(chessMatch.getPromoted() != null) {
+					System.out.print("Enter piece for promotion(B/R/Q/N): ");
+					String type = sc.nextLine();
+					chessMatch.replacePromotedPiece(type);
+				}
+				
 			}catch(ChessException e) {
 				System.out.println(e.getMessage());
 				sc.nextLine();

@@ -82,7 +82,7 @@ public class ChessMatch {
 		validateTargetPosition(source, target);
 		Piece capturedPiece = makeMove(source, target);
 
-		if (testCheck(currentPlayer)) {
+		if (testCheck(currentPlayer) || testIllegalCastling(source,target)) {
 			undoMove(source, target, capturedPiece);
 			throw new ChessException("You can't put yourself in check!");
 		}
@@ -281,6 +281,20 @@ public class ChessMatch {
 			}
 		}
 		throw new IllegalStateException("There is no " + color + " king on the board!");
+	}
+	
+	private boolean testIllegalCastling(Position source, Position target) {
+		ChessPiece movedPiece = (ChessPiece) board.piece(target);
+		if(movedPiece instanceof King && Math.abs(source.getColumn() - target.getColumn())==2) {
+			List<Piece> opponentPieces = piecesOnTheBoard.stream().filter(x -> ((ChessPiece)x).getColor() == opponent(currentPlayer)).collect(Collectors.toList());
+			for (Piece p: opponentPieces) {
+				boolean[][] mat = p.possibleMoves();
+				if ((mat[target.getRow()][target.getColumn() -1] && board.piece(target.getRow(), target.getColumn() -1) instanceof Rook) || (mat[target.getRow()][target.getColumn() +1] && board.piece(target.getRow(), target.getColumn() +1) instanceof Rook)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private boolean testCheck(Color c) {
